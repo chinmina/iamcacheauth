@@ -2,7 +2,7 @@ name: Conventional PR Title
 
 on:
   pull_request:
-    types: [opened, reopened, edited]
+    types: [opened, edited, reopened, synchronize]
 
 permissions:
   pull-requests: read # reads the PR title to validate it; reports via job status
