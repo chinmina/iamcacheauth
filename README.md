@@ -187,5 +187,28 @@ make agent          # format, vet, build, and unit test
 make test           # unit tests only (no AWS required)
 ```
 
+## Verifying releases
+
+Each GitHub Release attaches deterministic `iamcacheauth-1.2.3.tar.gz` and
+`iamcacheauth-1.2.3.zip` source archives, `checksums.txt`, and a
+[build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds)
+created with [Sigstore](https://www.sigstore.dev/) keyless signing. Verify the
+uploaded archive asset rather than GitHub's auto-generated `Source code` links,
+which are dynamic endpoints outside the release's immutable asset set.
+
+Verify a downloaded source archive with the [GitHub CLI](https://cli.github.com/) (2.49.0 or later):
+
+```sh
+gh release download v1.2.3 --repo chinmina/iamcacheauth --pattern 'iamcacheauth-1.2.3.tar.gz'
+gh attestation verify iamcacheauth-1.2.3.tar.gz --repo chinmina/iamcacheauth \
+  --signer-workflow chinmina/.github/.github/workflows/library-release.yml
+```
+
+Verify the immutable release asset attestation (GitHub CLI 2.81.0 or later):
+
+```sh
+gh release verify-asset v1.2.3 iamcacheauth-1.2.3.tar.gz --repo chinmina/iamcacheauth
+```
+
 [elasticache-iam-reference]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html
 [memorydb-iam-reference]: https://docs.aws.amazon.com/memorydb/latest/devguide/auth-iam.html
