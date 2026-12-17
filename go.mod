@@ -7,4 +7,4 @@ require (
 	github.com/aws/smithy-go/aws-http-auth v1.2.2
 )
 
-require github.com/aws/smithy-go v1.29.0 // indirect
+require github.com/aws/smithy-go v1.30.0 // indirect
